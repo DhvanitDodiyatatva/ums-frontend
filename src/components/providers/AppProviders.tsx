@@ -6,6 +6,8 @@ import { CssBaseline, ThemeProvider } from "@mui/material";
 import { LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ToastProvider } from "@/components/common/ToastProvider";
+import { AuthProvider } from "@/features/auth/AuthContext";
 import { umsTheme } from "@/lib/theme";
 
 export function AppProviders({ children }: { children: ReactNode }) {
@@ -28,7 +30,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
         <ThemeProvider theme={umsTheme}>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <CssBaseline />
-            {children}
+            <ToastProvider>
+              <AuthProvider>{children}</AuthProvider>
+            </ToastProvider>
           </LocalizationProvider>
         </ThemeProvider>
       </QueryClientProvider>
