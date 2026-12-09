@@ -20,8 +20,10 @@ interface MasterListPageProps<T extends { id: number | string }> {
   addLabel: string;
   basePath: string;
   exportFilename: string;
+  showStatusFilter?: boolean;
+  showExport?: boolean;
   columns: UmsColumn<T>[];
-  exportColumns: ExportColumn<T>[];
+  exportColumns?: ExportColumn<T>[];
   useListQuery: (params: ListQueryParams) => {
     data?: PaginatedData<T>;
     isLoading: boolean;
@@ -32,6 +34,7 @@ interface MasterListPageProps<T extends { id: number | string }> {
     isPending: boolean;
   };
   getRowLabel: (row: T) => string;
+  onDeleted?: () => void;
 }
 
 export function MasterListPage<T extends { id: number | string }>({
@@ -39,11 +42,14 @@ export function MasterListPage<T extends { id: number | string }>({
   addLabel,
   basePath,
   exportFilename,
+  showStatusFilter = true,
+  showExport = true,
   columns,
-  exportColumns,
+  exportColumns = [],
   useListQuery,
   useDeleteMutation,
   getRowLabel,
+  onDeleted,
 }: MasterListPageProps<T>) {
   const router = useRouter();
   const [searchInput, setSearchInput] = useState("");
@@ -82,6 +88,7 @@ export function MasterListPage<T extends { id: number | string }>({
         loading={isLoading || isFetching}
         search={searchInput}
         onSearchChange={setSearchInput}
+        showStatusFilter={showStatusFilter}
         statusFilter={statusFilter}
         onStatusFilterChange={(next) => {
           setStatusFilter(next);
@@ -96,15 +103,17 @@ export function MasterListPage<T extends { id: number | string }>({
         }}
         headerActions={
           <>
-            <Button
-              variant="outlined"
-              size="small"
-              startIcon={<DownloadOutlinedIcon fontSize="small" />}
-              onClick={() => exportToExcel(rows, exportColumns, exportFilename)}
-              disabled={rows.length === 0}
-            >
-              Export
-            </Button>
+            {showExport && exportColumns.length > 0 && (
+              <Button
+                variant="outlined"
+                size="small"
+                startIcon={<DownloadOutlinedIcon fontSize="small" />}
+                onClick={() => exportToExcel(rows, exportColumns, exportFilename)}
+                disabled={rows.length === 0}
+              >
+                Export
+              </Button>
+            )}
             <Button
               variant="contained"
               size="small"
@@ -129,6 +138,7 @@ export function MasterListPage<T extends { id: number | string }>({
           if (!deleteTarget) return;
           await deleteMutation.mutateAsync(deleteTarget.id);
           setDeleteTarget(null);
+          onDeleted?.();
         }}
       />
     </>
