@@ -20,7 +20,7 @@ export default function AcademicBatchListPage() {
         { id: "name", label: "Batch Name", minWidth: 200, render: (r) => r.name },
         { id: "start_date", label: "Start Date", minWidth: 130, render: (r) => formatDisplayDate(r.start_date) },
         { id: "end_date", label: "End Date", minWidth: 130, render: (r) => formatDisplayDate(r.end_date) },
-        { id: "status", label: "Status", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
+        { id: "status", label: "Status", sortKey: "is_approved", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
         { id: "created_at", label: "Created At", minWidth: 170, render: (r) => formatDisplayDateTime(r.created_at) },
         { id: "updated_at", label: "Last Updated At", minWidth: 170, render: (r) => formatDisplayDateTime(r.updated_at) },
       ]}

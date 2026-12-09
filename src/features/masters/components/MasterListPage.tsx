@@ -55,6 +55,7 @@ export function MasterListPage<T extends { id: number | string }>({
   const [searchInput, setSearchInput] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilterValue>("all");
+  const [ordering, setOrdering] = useState<string>("");
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [deleteTarget, setDeleteTarget] = useState<T | null>(null);
@@ -72,6 +73,7 @@ export function MasterListPage<T extends { id: number | string }>({
     offset: page * rowsPerPage,
     search: debouncedSearch || undefined,
     is_approved: statusFilter,
+    ordering: ordering || undefined,
   });
 
   const deleteMutation = useDeleteMutation();
@@ -92,6 +94,11 @@ export function MasterListPage<T extends { id: number | string }>({
         statusFilter={statusFilter}
         onStatusFilterChange={(next) => {
           setStatusFilter(next);
+          setPage(0);
+        }}
+        ordering={ordering}
+        onOrderingChange={(nextOrdering) => {
+          setOrdering(nextOrdering);
           setPage(0);
         }}
         page={page}

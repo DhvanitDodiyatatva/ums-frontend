@@ -18,9 +18,9 @@ export default function BosListPage() {
       getRowLabel={(r) => r.name}
       columns={[
         { id: "name", label: "BOS Name", minWidth: 220, render: (r) => r.name },
-        { id: "faculty", label: "Faculty Name", minWidth: 200, render: (r) => r.faculty_name },
+        { id: "faculty", label: "Faculty Name", sortKey: "faculty__name", minWidth: 200, render: (r) => r.faculty_name },
         { id: "bos_chair", label: "BOS Chair", minWidth: 160, render: (r) => r.bos_chair || "—" },
-        { id: "status", label: "Status", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
+        { id: "status", label: "Status", sortKey: "is_approved", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
         { id: "created_at", label: "Created At", minWidth: 170, render: (r) => formatDisplayDateTime(r.created_at) },
         { id: "updated_at", label: "Last Updated At", minWidth: 170, render: (r) => formatDisplayDateTime(r.updated_at) },
       ]}

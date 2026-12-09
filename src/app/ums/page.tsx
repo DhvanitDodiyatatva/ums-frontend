@@ -100,6 +100,7 @@ export default function UmsHomePage() {
     {
       id: "status",
       label: "Status",
+      sortKey: "is_approved",
       minWidth: 120,
       render: (r) => <StatusChip active={r.is_approved} />,
     },

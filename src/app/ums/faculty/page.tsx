@@ -21,7 +21,7 @@ export default function FacultyListPage() {
         { id: "code", label: "Code", minWidth: 100, render: (r) => r.code },
         { id: "short_name", label: "Short Name", minWidth: 110, render: (r) => r.short_name || "—" },
         { id: "degree_code", label: "Degree Code", minWidth: 110, render: (r) => r.degree_code || "—" },
-        { id: "status", label: "Status", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
+        { id: "status", label: "Status", sortKey: "is_approved", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
         { id: "created_at", label: "Created At", minWidth: 170, render: (r) => formatDisplayDateTime(r.created_at) },
         { id: "updated_at", label: "Last Updated At", minWidth: 170, render: (r) => formatDisplayDateTime(r.updated_at) },
       ]}

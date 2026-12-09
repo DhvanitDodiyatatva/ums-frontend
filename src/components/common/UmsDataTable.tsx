@@ -23,6 +23,7 @@ import {
   TableContainer,
   TableHead,
   TableRow,
+  TableSortLabel,
   TextField,
   Tooltip,
   Typography,
@@ -44,6 +45,9 @@ export type StatusFilterValue = "all" | "true" | "false";
 export interface UmsColumn<T> {
   id: string;
   label: string;
+  sortKey?: string;
+  sortable?: boolean;
+  sortValue?: (row: T) => string | number | boolean | null | undefined;
   defaultHidden?: boolean;
   align?: "left" | "center" | "right";
   minWidth?: number;
@@ -67,6 +71,8 @@ interface UmsDataTableProps<T extends { id: number | string }> {
   showStatusFilter?: boolean;
   statusFilter?: StatusFilterValue;
   onStatusFilterChange?: (value: StatusFilterValue) => void;
+  ordering?: string;
+  onOrderingChange?: (nextOrdering: string) => void;
   page: number;
   rowsPerPage: number;
   onPageChange: (nextPage: number) => void;
@@ -98,6 +104,8 @@ export function UmsDataTable<T extends { id: number | string }>({
   showStatusFilter = true,
   statusFilter = "all",
   onStatusFilterChange,
+  ordering,
+  onOrderingChange,
   page,
   rowsPerPage,
   onPageChange,
@@ -116,6 +124,7 @@ export function UmsDataTable<T extends { id: number | string }>({
 
   const [hiddenColumnIds, setHiddenColumnIds] = useState<string[]>(defaultHiddenIds);
   const [density, setDensity] = useState<TableDensity>("standard");
+  const [localOrdering, setLocalOrdering] = useState<string>("");
 
   const [densityAnchor, setDensityAnchor] = useState<null | HTMLElement>(null);
   const [columnsAnchor, setColumnsAnchor] = useState<null | HTMLElement>(null);
@@ -123,6 +132,59 @@ export function UmsDataTable<T extends { id: number | string }>({
     anchor: HTMLElement | null;
     row: T | null;
   }>({ anchor: null, row: null });
+
+  const activeOrdering = onOrderingChange ? ordering || "" : localOrdering;
+
+  const handleSortClick = (sortField: string) => {
+    let nextOrdering = sortField;
+    if (activeOrdering === sortField) {
+      nextOrdering = `-${sortField}`;
+    } else if (activeOrdering === `-${sortField}`) {
+      nextOrdering = "";
+    }
+
+    if (onOrderingChange) {
+      onOrderingChange(nextOrdering);
+    } else {
+      setLocalOrdering(nextOrdering);
+    }
+  };
+
+  const displayedRows = useMemo(() => {
+    if (onOrderingChange || !activeOrdering) {
+      return rows;
+    }
+
+    const isDesc = activeOrdering.startsWith("-");
+    const field = isDesc ? activeOrdering.slice(1) : activeOrdering;
+    const col = columns.find((c) => (c.sortKey || c.id) === field);
+
+    return [...rows].sort((a, b) => {
+      const aVal = col?.sortValue
+        ? col.sortValue(a)
+        : (a as Record<string, unknown>)[field];
+      const bVal = col?.sortValue
+        ? col.sortValue(b)
+        : (b as Record<string, unknown>)[field];
+
+      if (aVal == null && bVal == null) return 0;
+      if (aVal == null) return isDesc ? 1 : -1;
+      if (bVal == null) return isDesc ? -1 : 1;
+
+      let cmp = 0;
+      if (typeof aVal === "number" && typeof bVal === "number") {
+        cmp = aVal - bVal;
+      } else if (typeof aVal === "boolean" && typeof bVal === "boolean") {
+        cmp = Number(aVal) - Number(bVal);
+      } else {
+        cmp = String(aVal).localeCompare(String(bVal), undefined, {
+          numeric: true,
+          sensitivity: "base",
+        });
+      }
+      return isDesc ? -cmp : cmp;
+    });
+  }, [rows, columns, activeOrdering, onOrderingChange]);
 
   const visibleColumns = useMemo(
     () => columns.filter((col) => !hiddenColumnIds.includes(col.id)),
@@ -246,21 +308,40 @@ export function UmsDataTable<T extends { id: number | string }>({
               >
                 No
               </TableCell>
-              {visibleColumns.map((col) => (
-                <TableCell
-                  key={col.id}
-                  align={col.align || "left"}
-                  sx={{
-                    fontWeight: 600,
-                    minWidth: col.minWidth,
-                    padding: DENSITY_PADDING[density],
-                    color: UMS_COLORS.textSecondary,
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {col.label}
-                </TableCell>
-              ))}
+              {visibleColumns.map((col) => {
+                const isSortable = col.sortable !== false;
+                const sortField = col.sortKey || col.id;
+                const isAsc = activeOrdering === sortField;
+                const isDesc = activeOrdering === `-${sortField}`;
+                const isActive = isAsc || isDesc;
+
+                return (
+                  <TableCell
+                    key={col.id}
+                    align={col.align || "left"}
+                    sortDirection={isActive ? (isDesc ? "desc" : "asc") : false}
+                    sx={{
+                      fontWeight: 600,
+                      minWidth: col.minWidth,
+                      padding: DENSITY_PADDING[density],
+                      color: UMS_COLORS.textSecondary,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {isSortable ? (
+                      <TableSortLabel
+                        active={isActive}
+                        direction={isDesc ? "desc" : "asc"}
+                        onClick={() => handleSortClick(sortField)}
+                      >
+                        {col.label}
+                      </TableSortLabel>
+                    ) : (
+                      col.label
+                    )}
+                  </TableCell>
+                );
+              })}
               {hasActionsColumn && (
                 <TableCell
                   align="right"
@@ -277,7 +358,7 @@ export function UmsDataTable<T extends { id: number | string }>({
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.length === 0 ? (
+            {displayedRows.length === 0 ? (
               <TableRow>
                 <TableCell
                   colSpan={visibleColumns.length + (hasActionsColumn ? 2 : 1)}
@@ -290,7 +371,7 @@ export function UmsDataTable<T extends { id: number | string }>({
                 </TableCell>
               </TableRow>
             ) : (
-              rows.map((row, index) => (
+              displayedRows.map((row, index) => (
                 <TableRow
                   key={row.id}
                   hover

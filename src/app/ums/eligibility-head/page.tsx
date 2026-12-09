@@ -18,7 +18,7 @@ export default function EligibilityHeadListPage() {
       getRowLabel={(r) => r.name}
       columns={[
         { id: "name", label: "Eligibility Head Name", minWidth: 240, render: (r) => r.name },
-        { id: "status", label: "Status", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
+        { id: "status", label: "Status", sortKey: "is_approved", minWidth: 110, render: (r) => <StatusChip active={r.is_approved} /> },
         { id: "created_at", label: "Created At", minWidth: 170, render: (r) => formatDisplayDateTime(r.created_at) },
         { id: "updated_at", label: "Last Updated At", minWidth: 170, render: (r) => formatDisplayDateTime(r.updated_at) },
       ]}
