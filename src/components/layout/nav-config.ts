@@ -19,14 +19,14 @@ export interface NavSection {
 }
 
 export const UMS_NAV_SECTIONS: NavSection[] = [
-  // {
-  //   title: "INSTITUTION",
-  //   items: [
-  //     { id: "faculty", label: "Faculty", href: "/ums/faculty" },
-  //     { id: "bos", label: "BOS", href: "/ums/bos" },
-  //     { id: "department", label: "Department", href: "/ums/department" },
-  //   ],
-  // },
+  {
+    title: "INSTITUTION",
+    items: [
+      { id: "faculty", label: "Faculty", href: "/ums/faculty" },
+      { id: "bos", label: "BOS", href: "/ums/bos" },
+      { id: "department", label: "Department", href: "/ums/department" },
+    ],
+  },
   {
     title: "ACADEMIC SETUP",
     items: [
@@ -37,9 +37,9 @@ export const UMS_NAV_SECTIONS: NavSection[] = [
         label: "Academic Batch Carry Forward",
         href: "/ums/academic-batch-carry-forward",
       },
-      // { id: "eligibility-head", label: "Eligibility Head", href: "/ums/eligibility-head" },
-      // { id: "intake-quota", label: "Intake Quota", href: "/ums/intake-quota" },
-      // { id: "input-type", label: "Input Type", href: "/ums/input-type" },
+      { id: "eligibility-head", label: "Eligibility Head", href: "/ums/eligibility-head" },
+      { id: "intake-quota", label: "Intake Quota", href: "/ums/intake-quota" },
+      { id: "input-type", label: "Input Type", href: "/ums/input-type" },
       {
         id: "qualifying-head-group",
         label: "Qualifying Head",
