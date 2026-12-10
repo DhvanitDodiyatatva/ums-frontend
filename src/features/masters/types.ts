@@ -1,5 +1,6 @@
 export interface BaseAuditFields {
   id: number;
+  encrypted_id: string;
   is_approved: boolean;
   created_at: string;
   updated_at: string;

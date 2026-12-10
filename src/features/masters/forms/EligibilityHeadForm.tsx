@@ -16,7 +16,7 @@ const eligibilityHeadSchema = z.object({
 
 type EligibilityHeadFormValues = z.infer<typeof eligibilityHeadSchema>;
 
-export function EligibilityHeadForm({ editId }: { editId?: number }) {
+export function EligibilityHeadForm({ editId }: { editId?: string }) {
   const router = useRouter();
   const detailQuery = eligibilityHeadHooks.useDetail(editId ?? null);
   const createMutation = eligibilityHeadHooks.useCreate();
@@ -60,6 +60,7 @@ export function EligibilityHeadForm({ editId }: { editId?: number }) {
       submitLabel={editId ? "Update" : "Create"}
       backPath="/ums/eligibility-head"
       isLoadingInitial={Boolean(editId && detailQuery.isLoading)}
+      loadError={editId && detailQuery.isError ? "Record not found or invalid identifier." : null}
       isSubmitting={createMutation.isPending || updateMutation.isPending}
       onSubmit={handleSubmit(onSubmit)}
     >

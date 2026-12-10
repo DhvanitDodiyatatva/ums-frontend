@@ -19,7 +19,7 @@ const inputTypeSchema = z.object({
 
 type InputTypeFormValues = z.infer<typeof inputTypeSchema>;
 
-export function InputTypeForm({ editId }: { editId?: number }) {
+export function InputTypeForm({ editId }: { editId?: string }) {
   const router = useRouter();
   const detailQuery = inputTypeHooks.useDetail(editId ?? null);
   const createMutation = inputTypeHooks.useCreate();
@@ -70,6 +70,7 @@ export function InputTypeForm({ editId }: { editId?: number }) {
       submitLabel={editId ? "Update" : "Create"}
       backPath="/ums/input-type"
       isLoadingInitial={Boolean(editId && detailQuery.isLoading)}
+      loadError={editId && detailQuery.isError ? "Record not found or invalid identifier." : null}
       isSubmitting={createMutation.isPending || updateMutation.isPending}
       onSubmit={handleSubmit(onSubmit)}
     >

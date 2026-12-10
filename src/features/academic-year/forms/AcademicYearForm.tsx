@@ -25,7 +25,7 @@ const academicYearSchema = z
 
 type AcademicYearFormValues = z.infer<typeof academicYearSchema>;
 
-export function AcademicYearForm({ editId }: { editId?: number }) {
+export function AcademicYearForm({ editId }: { editId?: string }) {
   const router = useRouter();
   const { reloadAcademicYears } = useAcademicYearContext();
   const detailQuery = academicYearHooks.useDetail(editId ?? null);
@@ -78,6 +78,7 @@ export function AcademicYearForm({ editId }: { editId?: number }) {
       submitLabel={editId ? "Update" : "Create"}
       backPath="/ums/academic-year"
       isLoadingInitial={Boolean(editId && detailQuery.isLoading)}
+      loadError={editId && detailQuery.isError ? "Record not found or invalid identifier." : null}
       isSubmitting={createMutation.isPending || updateMutation.isPending}
       onSubmit={handleSubmit(onSubmit)}
     >

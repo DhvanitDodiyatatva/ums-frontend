@@ -15,7 +15,7 @@ import { exportToExcel, type ExportColumn } from "@/lib/formatters";
 import type { ListQueryParams } from "@/features/masters/api";
 import type { PaginatedData } from "@/types/api";
 
-interface MasterListPageProps<T extends { id: number | string }> {
+interface MasterListPageProps<T extends { id: number | string; encrypted_id: string }> {
   title: string;
   addLabel: string;
   basePath: string;
@@ -37,7 +37,7 @@ interface MasterListPageProps<T extends { id: number | string }> {
   onDeleted?: () => void;
 }
 
-export function MasterListPage<T extends { id: number | string }>({
+export function MasterListPage<T extends { id: number | string; encrypted_id: string }>({
   title,
   addLabel,
   basePath,
@@ -131,8 +131,8 @@ export function MasterListPage<T extends { id: number | string }>({
             </Button>
           </>
         }
-        onEdit={(row) => router.push(`${basePath}/edit?id=${row.id}`)}
-        editHref={(row) => `${basePath}/edit?id=${row.id}`}
+        onEdit={(row) => router.push(`${basePath}/edit?id=${encodeURIComponent(row.encrypted_id)}`)}
+        editHref={(row) => `${basePath}/edit?id=${encodeURIComponent(row.encrypted_id)}`}
         onDelete={(row) => setDeleteTarget(row)}
       />
 
@@ -143,7 +143,7 @@ export function MasterListPage<T extends { id: number | string }>({
         onClose={() => setDeleteTarget(null)}
         onConfirm={async () => {
           if (!deleteTarget) return;
-          await deleteMutation.mutateAsync(deleteTarget.id);
+          await deleteMutation.mutateAsync(deleteTarget.encrypted_id);
           setDeleteTarget(null);
           onDeleted?.();
         }}

@@ -20,7 +20,7 @@ const facultySchema = z.object({
 
 type FacultyFormValues = z.infer<typeof facultySchema>;
 
-export function FacultyForm({ editId }: { editId?: number }) {
+export function FacultyForm({ editId }: { editId?: string }) {
   const router = useRouter();
   const detailQuery = facultyHooks.useDetail(editId ?? null);
   const createMutation = facultyHooks.useCreate();
@@ -84,6 +84,7 @@ export function FacultyForm({ editId }: { editId?: number }) {
       submitLabel={editId ? "Update" : "Create"}
       backPath="/ums/faculty"
       isLoadingInitial={Boolean(editId && detailQuery.isLoading)}
+      loadError={editId && detailQuery.isError ? "Record not found or invalid identifier." : null}
       isSubmitting={createMutation.isPending || updateMutation.isPending}
       onSubmit={handleSubmit(onSubmit)}
     >

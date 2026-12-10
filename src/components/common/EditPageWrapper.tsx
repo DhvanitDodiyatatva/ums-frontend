@@ -7,27 +7,26 @@ import { Alert, Box, CircularProgress } from "@mui/material";
 function EditIdResolver({
   children,
 }: {
-  children: (id: number) => ReactNode;
+  children: (id: string) => ReactNode;
 }) {
   const searchParams = useSearchParams();
-  const rawId = searchParams.get("id");
-  const numericId = rawId ? Number(rawId) : NaN;
+  const rawId = (searchParams.get("id") || "").trim();
 
-  if (!rawId || Number.isNaN(numericId) || numericId <= 0) {
+  if (!rawId) {
     return (
       <Alert severity="error">
-        Missing or invalid record ID in query string (`?id=`).
+        Missing record identifier in query string (`?id=`).
       </Alert>
     );
   }
 
-  return <>{children(numericId)}</>;
+  return <>{children(rawId)}</>;
 }
 
 export function EditPageWrapper({
   children,
 }: {
-  children: (id: number) => ReactNode;
+  children: (id: string) => ReactNode;
 }) {
   return (
     <Suspense

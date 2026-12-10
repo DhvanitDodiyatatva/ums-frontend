@@ -21,7 +21,7 @@ const bosSchema = z.object({
 
 type BosFormValues = z.infer<typeof bosSchema>;
 
-export function BosForm({ editId }: { editId?: number }) {
+export function BosForm({ editId }: { editId?: string }) {
   const router = useRouter();
   const detailQuery = bosHooks.useDetail(editId ?? null);
   const facultiesQuery = facultyHooks.useAll();
@@ -89,6 +89,7 @@ export function BosForm({ editId }: { editId?: number }) {
       submitLabel={editId ? "Update" : "Create"}
       backPath="/ums/bos"
       isLoadingInitial={Boolean(editId && detailQuery.isLoading)}
+      loadError={editId && detailQuery.isError ? "Record not found or invalid identifier." : null}
       isSubmitting={createMutation.isPending || updateMutation.isPending}
       onSubmit={handleSubmit(onSubmit)}
     >

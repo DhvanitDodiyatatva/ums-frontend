@@ -2,7 +2,7 @@
 
 import type { FormEventHandler, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Box, Button, CircularProgress, Paper, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, CircularProgress, Paper, Stack, Typography } from "@mui/material";
 import { UMS_COLORS } from "@/lib/theme";
 
 interface MasterFormPageProps {
@@ -11,6 +11,7 @@ interface MasterFormPageProps {
   backPath: string;
   isSubmitting?: boolean;
   isLoadingInitial?: boolean;
+  loadError?: string | null;
   onSubmit: FormEventHandler<HTMLFormElement>;
   children: ReactNode;
 }
@@ -21,6 +22,7 @@ export function MasterFormPage({
   backPath,
   isSubmitting = false,
   isLoadingInitial = false,
+  loadError = null,
   onSubmit,
   children,
 }: MasterFormPageProps) {
@@ -36,6 +38,19 @@ export function MasterFormPage({
         <Box sx={{ py: 6, display: "flex", justifyContent: "center" }}>
           <CircularProgress size={28} />
         </Box>
+      ) : loadError ? (
+        <Stack spacing={2}>
+          <Alert severity="error">{loadError}</Alert>
+          <Box>
+            <Button
+              type="button"
+              onClick={() => router.push(backPath)}
+              sx={{ bgcolor: UMS_COLORS.primarySoftBg, color: UMS_COLORS.primary }}
+            >
+              Back
+            </Button>
+          </Box>
+        </Stack>
       ) : (
         <Box component="form" onSubmit={onSubmit} noValidate>
           <Stack spacing={3}>

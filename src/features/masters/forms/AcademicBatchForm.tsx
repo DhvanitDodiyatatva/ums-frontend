@@ -25,7 +25,7 @@ const batchSchema = z
 
 type BatchFormValues = z.infer<typeof batchSchema>;
 
-export function AcademicBatchForm({ editId }: { editId?: number }) {
+export function AcademicBatchForm({ editId }: { editId?: string }) {
   const router = useRouter();
   const detailQuery = academicBatchHooks.useDetail(editId ?? null);
   const createMutation = academicBatchHooks.useCreate();
@@ -74,6 +74,7 @@ export function AcademicBatchForm({ editId }: { editId?: number }) {
       submitLabel={editId ? "Update" : "Create"}
       backPath="/ums/academic-batch"
       isLoadingInitial={Boolean(editId && detailQuery.isLoading)}
+      loadError={editId && detailQuery.isError ? "Record not found or invalid identifier." : null}
       isSubmitting={createMutation.isPending || updateMutation.isPending}
       onSubmit={handleSubmit(onSubmit)}
     >
