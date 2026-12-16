@@ -9,7 +9,6 @@ import {
   Avatar,
   Box,
   Button,
-  Chip,
   CircularProgress,
   Paper,
   Stack,
@@ -21,7 +20,6 @@ import { StatusChip } from "@/components/common/StatusChip";
 import { programHooks } from "@/features/program/hooks";
 import {
   DEFAULT_PROGRAM_VALUES,
-  PROGRAM_TAB_FIELDS,
   PROGRAM_TAB_LABELS,
   programSchema,
   type ProgramFormValues,
@@ -45,8 +43,7 @@ function parseTab(raw: string | null): number {
 export function ProgramWorkspace({ editId }: { editId?: string }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [localTab, setLocalTab] = useState(0);
-  const activeTab = editId ? parseTab(searchParams.get("f.tab")) : localTab;
+  const activeTab = editId ? parseTab(searchParams.get("f.tab")) : 0;
 
   const detailQuery = programHooks.useDetail(editId ?? null);
   const createMutation = programHooks.useCreate();
@@ -61,12 +58,7 @@ export function ProgramWorkspace({ editId }: { editId?: string }) {
     defaultValues: DEFAULT_PROGRAM_VALUES,
   });
 
-  const {
-    reset,
-    handleSubmit,
-    setError,
-    formState: { dirtyFields },
-  } = methods;
+  const { reset, handleSubmit, setError } = methods;
 
   useEffect(() => {
     if (program) {
@@ -144,18 +136,8 @@ export function ProgramWorkspace({ editId }: { editId?: string }) {
   }, [program, reset]);
 
   const handleTabChange = (_: unknown, nextTab: number) => {
-    if (editId) {
-      router.replace(`/ums/program/edit?id=${encodeURIComponent(editId)}&f.tab=~${nextTab}`);
-    } else {
-      setLocalTab(nextTab);
-    }
-  };
-
-  const isTabDirty = (tabIdx: number): boolean => {
-    if (tabIdx === 0 && (imageFile !== null || clearImage)) return true;
-    return PROGRAM_TAB_FIELDS[tabIdx].some((field) =>
-      Boolean((dirtyFields as Record<string, unknown>)[field])
-    );
+    if (!editId) return;
+    router.replace(`/ums/program/edit?id=${encodeURIComponent(editId)}&f.tab=~${nextTab}`);
   };
 
   const onSubmit = async (values: ProgramFormValues) => {
@@ -238,7 +220,7 @@ export function ProgramWorkspace({ editId }: { editId?: string }) {
       await updateMutation.mutateAsync({ id: editId, payload });
     } else {
       const created = await createMutation.mutateAsync(payload);
-      router.replace(`/ums/program/edit?id=${encodeURIComponent(created.encrypted_id)}&f.tab=~0`);
+      router.replace(`/ums/program/edit?id=${encodeURIComponent(created.encrypted_id)}&f.tab=~1`);
     }
   };
 
@@ -334,28 +316,9 @@ export function ProgramWorkspace({ editId }: { editId?: string }) {
                   },
                 }}
               >
-                {PROGRAM_TAB_LABELS.map((label, idx) => {
-                  const dirty = isTabDirty(idx);
-                  return (
-                    <Tab
-                      key={label}
-                      label={
-                        <Stack direction="row" spacing={1} alignItems="center">
-                          <span>{label}</span>
-                          {dirty && (
-                            <Chip
-                              label="unsaved"
-                              size="small"
-                              color="warning"
-                              variant="outlined"
-                              sx={{ height: 18, fontSize: "0.65rem" }}
-                            />
-                          )}
-                        </Stack>
-                      }
-                    />
-                  );
-                })}
+                {PROGRAM_TAB_LABELS.map((label, idx) => (
+                  <Tab key={label} label={label} disabled={!editId && idx > 0} />
+                ))}
               </Tabs>
             </Box>
 
@@ -390,15 +353,6 @@ export function ProgramWorkspace({ editId }: { editId?: string }) {
                 >
                   Cancel
                 </Button>
-                {activeTab < PROGRAM_TAB_LABELS.length - 1 && (
-                  <Button
-                    type="button"
-                    variant="outlined"
-                    onClick={() => handleTabChange(null, activeTab + 1)}
-                  >
-                    Next Tab
-                  </Button>
-                )}
                 <Button type="submit" variant="contained" disabled={isSaving}>
                   {isSaving ? "Saving..." : editId ? "Update" : "Create"}
                 </Button>
