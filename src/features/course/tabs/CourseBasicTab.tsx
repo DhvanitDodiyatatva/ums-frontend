@@ -355,6 +355,7 @@ export function CourseBasicTab({ course, editId }: CourseBasicTabProps) {
           accept=".pdf,.doc,.docx"
           file={syllabusFile}
           existingFileName={clearSyllabus ? null : existingSyllabusName}
+          existingFileUrl={clearSyllabus ? null : course?.syllabus || null}
           onFileSelect={(file) => {
             setSyllabusFile(file);
             setClearSyllabus(!file);

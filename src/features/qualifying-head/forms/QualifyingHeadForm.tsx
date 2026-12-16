@@ -320,6 +320,7 @@ export function QualifyingHeadForm({ editId }: { editId?: string }) {
               label="Example Document"
               file={exampleFile}
               existingFileName={clearDoc ? null : existingDocName}
+              existingFileUrl={clearDoc ? null : detailQuery.data?.example_document || null}
               onFileSelect={(file) => {
                 setExampleFile(file);
                 if (!file) {
