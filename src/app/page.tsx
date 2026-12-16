@@ -11,7 +11,7 @@ export default function HomePage() {
 
   useEffect(() => {
     if (!isLoading) {
-      router.replace(isAuthenticated ? "/ums" : "/login");
+      router.replace(isAuthenticated ? "/ums/faculty" : "/login");
     }
   }, [isAuthenticated, isLoading, router]);
 

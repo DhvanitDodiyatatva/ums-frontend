@@ -54,7 +54,7 @@ export default function LoginPage() {
 
   useEffect(() => {
     if (!isLoading && isAuthenticated) {
-      router.replace("/ums");
+      router.replace("/ums/faculty");
     }
   }, [isAuthenticated, isLoading, router]);
 
@@ -63,7 +63,7 @@ export default function LoginPage() {
     try {
       const profile = await login(values);
       showSuccess(`Welcome back, ${profile.full_name}`);
-      router.replace("/ums");
+      router.replace("/ums/faculty");
     } catch (err) {
       if (axios.isAxiosError<ApiEnvelope<unknown>>(err)) {
         const msg = err.response?.data?.message || "Invalid email/username or password.";

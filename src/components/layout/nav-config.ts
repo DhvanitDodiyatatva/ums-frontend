@@ -147,7 +147,7 @@ export interface BreadcrumbTrail {
 
 export function resolveBreadcrumbs(pathname: string): BreadcrumbTrail {
   if (pathname === "/ums") {
-    return { crumbs: [{ label: "UMS" }, { label: "University Home" }] };
+    return { crumbs: [{ label: "UMS" }, { label: "Faculty" }] };
   }
 
   const matchedLeaf = ALL_NAV_LEAVES.find(
@@ -155,11 +155,11 @@ export function resolveBreadcrumbs(pathname: string): BreadcrumbTrail {
   );
 
   if (!matchedLeaf) {
-    return { crumbs: [{ label: "UMS", href: "/ums" }, { label: "Page" }] };
+    return { crumbs: [{ label: "UMS", href: "/ums/faculty" }, { label: "Page" }] };
   }
 
   const crumbs: Array<{ label: string; href?: string }> = [
-    { label: "UMS", href: "/ums" },
+    { label: "UMS", href: "/ums/faculty" },
     { label: matchedLeaf.section },
   ];
 

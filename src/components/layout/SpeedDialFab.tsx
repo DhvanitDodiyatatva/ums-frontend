@@ -26,8 +26,8 @@ export function SpeedDialFab({ onOpenSearch }: SpeedDialFabProps) {
       />
       <SpeedDialAction
         icon={<HomeOutlinedIcon />}
-        tooltipTitle="University Home"
-        onClick={() => router.push("/ums")}
+        tooltipTitle="Faculties"
+        onClick={() => router.push("/ums/faculty")}
       />
       <SpeedDialAction
         icon={<RefreshIcon />}

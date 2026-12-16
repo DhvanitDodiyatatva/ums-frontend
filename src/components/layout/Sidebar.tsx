@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Box,
-  Button,
   Collapse,
   Divider,
   Drawer,
@@ -13,13 +12,11 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Paper,
   Tooltip,
   Typography,
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
 import AssignmentTurnedInOutlinedIcon from "@mui/icons-material/AssignmentTurnedInOutlined";
@@ -277,50 +274,7 @@ export function Sidebar({
     >
       <Box sx={{ height: 60 }} />
 
-      <Box sx={{ px: collapsed ? 1 : 1.5, pt: 1.5, pb: 1 }}>
-        {!collapsed && (
-          <Paper
-            variant="outlined"
-            sx={{
-              px: 1.5,
-              py: 1,
-              mb: 1,
-              bgcolor: UMS_COLORS.background,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-            }}
-          >
-            <Box>
-              <Typography variant="caption" color="text.secondary" display="block">
-                Module
-              </Typography>
-              <Typography variant="subtitle2" fontWeight={700} color="primary.main">
-                UMS
-              </Typography>
-            </Box>
-            <AppsIcon fontSize="small" color="primary" />
-          </Paper>
-        )}
-
-        <Button
-          fullWidth
-          variant={pathname === "/ums" ? "contained" : "outlined"}
-          onClick={() => handleNavigate("/ums")}
-          startIcon={!collapsed ? <HomeOutlinedIcon fontSize="small" /> : undefined}
-          sx={{
-            justifyContent: collapsed ? "center" : "flex-start",
-            minWidth: 0,
-            px: collapsed ? 1 : 1.5,
-          }}
-        >
-          {collapsed ? <HomeOutlinedIcon fontSize="small" /> : "University Home"}
-        </Button>
-      </Box>
-
-      <Divider />
-
-      <Box sx={{ flex: 1, overflowY: "auto", px: collapsed ? 0.75 : 1.25, py: 1 }}>
+      <Box sx={{ flex: 1, overflowY: "auto", px: collapsed ? 0.75 : 1.25, py: 1.5 }}>
         {UMS_NAV_SECTIONS.map((section) => (
           <Box key={section.title} sx={{ mb: 1.5 }}>
             {!collapsed && (
